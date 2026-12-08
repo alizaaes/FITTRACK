@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Create account{% endblock %}
+{% block auth_content %}
+<div class="auth-page"><div class="auth-art"><div class="auth-brand">FIT<span>TRACK</span></div><div class="art-copy"><span class="pill">START YOUR NEXT CHAPTER</span><h1>BUILD YOUR<br><em>ROUTINE.</em></h1><p>Join your gym's digital hub and keep your fitness journey organized.</p></div><div class="art-foot">TRAIN SMARTER. MANAGE BETTER.</div></div>
+<div class="auth-panel"><div class="auth-box"><div class="mobile-brand">FIT<span>TRACK</span></div><span class="eyebrow">GET STARTED</span><h2>Create your account</h2><p class="text-secondary mb-4">Member registration takes less than a minute.</p>
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="alert alert-{{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+<form method="post"><label>Full name</label><input class="form-control form-control-lg" name="name" placeholder="Your name" required><label class="mt-3">Email address</label><input class="form-control form-control-lg" type="email" name="email" placeholder="you@example.com" required><label class="mt-3">Password</label><input class="form-control form-control-lg" type="password" name="password" minlength="8" placeholder="At least 8 characters" required><button class="btn btn-primary btn-lg w-100 mt-4">Create account <i class="bi bi-arrow-right ms-2"></i></button></form>
+<p class="text-secondary mt-4 text-center">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p></div></div></div>
+{% endblock %}

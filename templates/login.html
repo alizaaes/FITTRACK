@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Sign in{% endblock %}
+{% block auth_content %}
+<div class="auth-page"><div class="auth-art"><div class="auth-brand">FIT<span>TRACK</span></div><div class="art-copy"><span class="pill">YOUR FITNESS. YOUR MOMENTUM.</span><h1>MAKE EVERY<br><em>REP</em> COUNT.</h1><p>One powerful space to manage your gym, members and momentum.</p></div><div class="art-foot">TRAIN SMARTER. MANAGE BETTER.</div></div>
+<div class="auth-panel"><div class="auth-box"><div class="mobile-brand">FIT<span>TRACK</span></div><span class="eyebrow">WELCOME BACK</span><h2>Sign in to your space</h2><p class="text-secondary mb-4">Enter your details to continue.</p>
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="alert alert-{{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+<form method="post"><label>Email address</label><input class="form-control form-control-lg" type="email" name="email" placeholder="you@example.com" required><label class="mt-3">Password</label><input class="form-control form-control-lg" type="password" name="password" placeholder="Enter your password" required><button class="btn btn-primary btn-lg w-100 mt-4">Sign in <i class="bi bi-arrow-right ms-2"></i></button></form>
+<p class="text-secondary mt-4 text-center">New to FitTrack? <a href="{{ url_for('register') }}">Create a member account</a></p></div></div></div>
+{% endblock %}

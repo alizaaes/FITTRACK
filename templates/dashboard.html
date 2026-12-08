@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block page_heading %}Overview{% endblock %}{% block content %}
+<div class="welcome-banner"><div><span class="pill pill-light">YOUR FITNESS HQ</span><h1>Good to see you, {{ session.get('name','there').split(' ')[0] }}.</h1><p>{% if session.get('role')=='admin' %}Here's what's happening at your gym today.{% else %}Your fitness space, all in one place.{% endif %}</p></div><div class="banner-icon"><i class="bi bi-lightning-charge-fill"></i></div></div>
+<div class="section-heading"><div><span class="eyebrow">AT A GLANCE</span><h4>Performance snapshot</h4></div><span class="date-chip"><i class="bi bi-calendar3"></i> {{ now if now else "Live overview" }}</span></div>
+<div class="row g-3">
+<div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-top"><span>Members</span><i class="bi bi-people-fill purple"></i></div><div class="stat-number">{{ stats.members }}</div><small>Registered members</small></div></div>
+<div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-top"><span>Trainers</span><i class="bi bi-person-badge-fill orange"></i></div><div class="stat-number">{{ stats.trainers }}</div><small>On your team</small></div></div>
+<div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-top"><span>Plans</span><i class="bi bi-gem pink"></i></div><div class="stat-number">{{ stats.plans }}</div><small>Membership options</small></div></div>
+<div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-top"><span>Payments</span><i class="bi bi-cash-stack green"></i></div><div class="stat-number">{{ "%.0f"|format(stats.payments) }}</div><small>Total recorded fees</small></div></div>
+</div>
+<div class="row g-3 mt-1"><div class="col-lg-7"><div class="content-card h-100"><div class="card-heading"><div><span class="eyebrow">QUICK ACCESS</span><h5>Manage your gym</h5></div><i class="bi bi-grid"></i></div><div class="quick-grid">
+{% if session.get('role')=='admin' %}<a href="{{ url_for('members') }}"><i class="bi bi-people"></i><span>Members</span><small>Manage profiles</small></a><a href="{{ url_for('trainers') }}"><i class="bi bi-person-workspace"></i><span>Trainers</span><small>Manage your team</small></a>{% endif %}
+<a href="{{ url_for('plans') }}"><i class="bi bi-gem"></i><span>Memberships</span><small>Explore plans</small></a><a href="{{ url_for('attendance') }}"><i class="bi bi-calendar-check"></i><span>Attendance</span><small>Track check-ins</small></a><a href="{{ url_for('workouts') }}"><i class="bi bi-activity"></i><span>Workouts</span><small>View routines</small></a>
+{% if session.get('role')=='admin' %}<a href="{{ url_for('payments') }}"><i class="bi bi-credit-card"></i><span>Payments</span><small>Track fees</small></a>{% endif %}
+</div></div></div><div class="col-lg-5"><div class="content-card h-100"><div class="card-heading"><div><span class="eyebrow">RECENT ACTIVITY</span><h5>Latest check-ins</h5></div><i class="bi bi-clock-history"></i></div>
+{% if recent %}{% for item in recent %}<div class="activity-row"><div class="activity-icon"><i class="bi bi-check2"></i></div><div><strong>{{ item.name if item.name is defined else session.get('name') }}</strong><small>Attendance recorded</small></div><span class="activity-date">{{ item.checkin_date }}</span></div>{% endfor %}{% else %}<div class="empty-state"><i class="bi bi-calendar2-check"></i><p>No attendance recorded yet.</p></div>{% endif %}
+</div></div></div>
+{% endblock %}

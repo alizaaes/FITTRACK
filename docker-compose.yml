@@ -1,0 +1,26 @@
+services:
+  fittrack:
+    build: .
+    container_name: fittrack-app
+    restart: unless-stopped
+    environment:
+      SECRET_KEY: ${SECRET_KEY}
+      DATABASE_PATH: /app/data/fittrack.db
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@fittrack.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    volumes:
+      - fittrack_data:/app/data
+    expose:
+      - "5000"
+  nginx:
+    image: nginx:alpine
+    container_name: fittrack-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - fittrack
+volumes:
+  fittrack_data:
